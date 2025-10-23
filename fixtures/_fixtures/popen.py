@@ -29,13 +29,32 @@ class FakeProcess(object):
     """A test double process, roughly meeting subprocess.Popen's contract."""
 
     def __init__(self, args, info):
-        self._args = args
+        """TODO: Implement this function"""
+        import io
+    
+        # Store the original args
+        self._args = args.get('args', [])
+    
+        # Initialize returncode as None (not yet finished)
+        self.returncode = None
+        # Store the final returncode from info (default to 0)
+        self._returncode = info.get('returncode', 0)
+    
+        # Set up streams - use what's provided in info, or create defaults
         self.stdin = info.get('stdin')
         self.stdout = info.get('stdout')
         self.stderr = info.get('stderr')
-        self.pid = random.randint(0, 65536)
-        self._returncode = info.get('returncode', 0)
-        self.returncode = None
+    
+        # If no streams provided in info, check the original args
+        if self.stdin is None and args.get('stdin') == subprocess.PIPE:
+            self.stdin = io.StringIO()
+        if self.stdout is None and args.get('stdout') == subprocess.PIPE:
+            self.stdout = io.StringIO()
+        if self.stderr is None and args.get('stderr') == subprocess.PIPE:
+            self.stderr = io.StringIO()
+    
+        # Set up a random PID if not provided
+        self.pid = info.get('pid', random.randint(1000, 99999))
 
     @property
     def args(self):

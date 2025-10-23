@@ -79,7 +79,7 @@ class FakeProcess(object):
         return self.returncode
 
 
-class FakePopen(Fixture):
+class FakePopen():
     """Replace subprocess.Popen.
 
     Primarily useful for testing, this fixture replaces subprocess.Popen with a

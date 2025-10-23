@@ -39,7 +39,8 @@ class FakeProcess(object):
 
     @property
     def args(self):
-        return self._args["args"]
+        """TODO: Implement this function"""
+        return self._args
 
     def poll(self):
         """Get the current value of FakeProcess.returncode.

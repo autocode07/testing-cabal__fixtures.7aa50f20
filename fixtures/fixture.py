@@ -155,19 +155,6 @@ class Fixture(object):
             self._remove_state()
         return False  # propagate exceptions from the with body.
 
-    def getDetails(self):
-        """Get the current details registered with the fixture.
-
-        This does not return the internal dictionary: mutating it will have no
-        effect. If you need to mutate it, just do so directly.
-
-        :return: Dict from name -> content_object.
-        """
-        result = dict(self._details)
-        for source in self._detail_sources:
-            combine_details(source.getDetails(), result)
-        return result
-
     def setUp(self):
         """Prepare the Fixture for use.
 
